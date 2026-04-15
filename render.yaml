@@ -1,0 +1,13 @@
+services:
+  - type: web
+    name: inventory-system-backend
+    runtime: java
+    plan: free
+    rootDir: backend
+    buildCommand: mvn -DskipTests clean package
+    startCommand: java -jar target/*.jar
+    envVars:
+      - key: APP_AUTH_COOKIES_SECURE
+        value: "true"
+      - key: APP_AUTH_COOKIES_SAME_SITE
+        value: "None"
